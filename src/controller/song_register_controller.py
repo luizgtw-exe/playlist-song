@@ -10,7 +10,7 @@ class SongRegisterController:
 
     def __verify_songs_infos(self,new_song_informations: dict) -> None:
         if len(new_song_informations["tittle"]) > 100:
-            raise Exception("Titulode musica com mias de 100 caracteres")
+            raise Exception("Titulo de musica com mias de 100 caracteres")
         year = int(new_song_informations["year"])
         if year >= 2026:
             raise Exception("Ano de musica invalido!")    
@@ -23,7 +23,7 @@ class SongRegisterController:
 
     def __format_response(self ,new_song_informations: dict) -> dict:
         return {
-            "succes" : True,
+            "success" : True,
             "count": 1,
             "attributes": {
                 "tittle": new_song_informations["tittle"]
