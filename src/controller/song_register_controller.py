@@ -1,3 +1,6 @@
+from src.models.entities.music import Music
+from src.models.repositories.musics_repository import musics_repository
+
 class SongRegisterController:
     def insert(self, new_song_informations: dict) -> dict:
         try:
@@ -16,10 +19,19 @@ class SongRegisterController:
             raise Exception("Ano de musica invalido!")    
 
     def __verify_if_song_already_registred(self,new_song_informations : dict) -> None:
-        pass
+        tittle = new_song_tittle = new_song_informations["tittle"]
+        search_response = musics_repository.find_music(new_song_tittle)
+
+        if search_response is not None:
+            raise Exception("Musica ja cadastrada!")
 
     def __insert_song(self ,new_song_informations: dict) -> None:
-        pass
+        new_music = Music(
+            tittle=new_song_informations["tittle"],
+            artist=new_song_informations["artist"],
+            year=int(new_song_informations["year"])
+        )
+        musics_repository.insert_music(new_music)
 
     def __format_response(self ,new_song_informations: dict) -> dict:
         return {
